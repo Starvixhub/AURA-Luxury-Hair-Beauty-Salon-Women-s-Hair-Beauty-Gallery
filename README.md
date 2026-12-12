@@ -10,3 +10,7 @@ A responsive luxury hair and beauty salon website featuring an elegant gallery o
 <p align="center">
   <img src="AURA-Luxury-Hair-Beauty-Salon-Women-s-Hair-Beauty-Gallery.png" alt="AURA Luxury Hair & Beauty Salon" width="100%">
 </p>
+
+
+[LICENSE.MD
+](https://github.com/Starvixhub/AURA-Luxury-Hair-Beauty-Salon-Women-s-Hair-Beauty-Gallery/blob/main/LICENSE.MD)
