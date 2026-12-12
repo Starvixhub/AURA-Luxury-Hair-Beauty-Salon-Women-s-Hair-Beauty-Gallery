@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Luxury Hair & Beauty Salon</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Cormorant Garamond for luxury serif headlines & Inter for ultra-clean body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-brand-dark text-brand-cream overflow-x-hidden selection:bg-brand-orange selection:text-white">
+
+    <div class="bg-black/90 border-b border-brand-border text-xs text-brand-muted py-2.5 hidden md:block">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <span class="flex items-center"><i class="fa-solid fa-clock text-brand-orange mr-2"></i> Mon - Sat: 9:00 AM - 8:00 PM | Sun: Closed</span>
+                <span class="flex items-center"><i class="fa-solid fa-location-dot text-brand-orange mr-2"></i> 740 Fifth Avenue, Suite 12, New York, NY 10019</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="tel:+18005550199" class="hover:text-brand-orange transition-colors flex items-center"><i class="fa-solid fa-phone text-brand-orange mr-2"></i> +1 (800) 555-0199</a>
+                <div class="h-3 w-[1px] bg-brand-border"></div>
+                <div class="flex items-center space-x-3 text-sm">
+                    <a href="#" class="hover:text-brand-orange transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-brand-orange transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-brand-orange transition-colors"><i class="fa-brands fa-pinterest-p"></i></a>
+                    <a href="#" class="hover:text-brand-orange transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="sticky top-0 z-50 glass-panel transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-full border border-brand-orange/60 flex items-center justify-center bg-brand-dark shadow-lg group-hover:border-brand-orange transition-all">
+                        <i class="fa-solid fa-scissors text-brand-orange text-xl transform -rotate-45 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div>
+                        <span class="text-3xl font-bold font-serif tracking-widest orange-gradient-text block leading-none">AURA</span>
+                        <span class="text-[9px] text-brand-muted tracking-[0.25em] uppercase font-semibold block mt-1">HAIR & BEAUTY SALON</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden lg:flex items-center space-x-8 text-xs font-semibold uppercase tracking-wider">
+                    <a href="#home" class="text-brand-orange hover:text-brand-orange transition-colors">Home</a>
+                    <a href="#about" class="hover:text-brand-orange transition-colors">About Us</a>
+                    <a href="#services" class="hover:text-brand-orange transition-colors">Services</a>
+                    <a href="#pricing" class="hover:text-brand-orange transition-colors">Pricing Menu</a>
+                    <a href="#gallery" class="hover:text-brand-orange transition-colors">Portfolio</a>
+                    <a href="#stylists" class="hover:text-brand-orange transition-colors">Stylists</a>
+                    <a href="#contact" class="hover:text-brand-orange transition-colors">Contact</a>
+                </div>
+
+                <!-- Right Action Button -->
+                <div class="hidden sm:flex items-center">
+                    <button onclick="openBookingModal()" class="orange-btn-gradient text-white font-bold px-6 py-3 rounded-full text-xs uppercase tracking-wider flex items-center space-x-2 shadow-lg">
+                        <i class="fa-solid fa-calendar-check text-sm"></i>
+                        <span>Book Appointment</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-cream hover:text-brand-orange focus:outline-none p-2" aria-label="Toggle Navigation">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-surface border-b border-brand-border px-6 pt-4 pb-6 space-y-3 font-semibold text-sm">
+            <a href="#home" class="block text-brand-orange py-2 border-b border-white/5">Home</a>
+            <a href="#about" class="block hover:text-brand-orange py-2 border-b border-white/5">About Us</a>
+            <a href="#services" class="block hover:text-brand-orange py-2 border-b border-white/5">Services</a>
+            <a href="#pricing" class="block hover:text-brand-orange py-2 border-b border-white/5">Pricing Menu</a>
+            <a href="#gallery" class="block hover:text-brand-orange py-2 border-b border-white/5">Portfolio</a>
+            <a href="#stylists" class="block hover:text-brand-orange py-2 border-b border-white/5">Our Stylists</a>
+            <a href="#contact" class="block hover:text-brand-orange py-2">Contact Us</a>
+            <button onclick="openBookingModal()" class="w-full orange-btn-gradient text-white font-bold py-3 rounded-full text-xs uppercase tracking-wider mt-4">
+                <i class="fa-solid fa-calendar-check mr-2"></i> Book Appointment
+            </button>
+        </div>
+    </nav>
+
+    <section id="home" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+        <!-- Background Slider Carousel Images -->
+        <div class="absolute inset-0 z-0">
+            <div id="slide1" class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-100">
+                <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1920&q=80" alt="Hair Styling" class="w-full h-full object-cover filter brightness-[0.4]">
+            </div>
+            <div id="slide2" class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1920&q=80" alt="Luxury Salon" class="w-full h-full object-cover filter brightness-[0.4]">
+            </div>
+            <div id="slide3" class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1920&q=80" alt="Bridal Styling" class="w-full h-full object-cover filter brightness-[0.4]">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-black/60"></div>
+        </div>
+
+        <!-- Hero Text Overlay -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center py-20">
+            <span class="inline-block px-5 py-2 rounded-full bg-brand-orange/15 border border-brand-orange/40 text-brand-orange text-xs font-bold uppercase tracking-[0.2em] mb-6 shadow-sm">
+                ✨ EXCLUSIVE LUXURY BEAUTY EXPERIENCE
+            </span>
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold font-serif leading-tight mb-6">
+                Elegance & Perfection <br>
+                <span class="orange-gradient-text">Tailored Specially For You</span>
+            </h1>
+            <p class="text-base sm:text-lg text-brand-muted max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                Step into a world of pure indulgence. Master colorists, organic hair treatments, couture bridal styling, and high-performance skin therapy.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="openBookingModal()" class="w-full sm:w-auto orange-btn-gradient text-white font-extrabold px-9 py-4 rounded-full text-xs uppercase tracking-wider flex items-center justify-center">
+                    <span>Reserve Your Consultation</span>
+                    <i class="fa-solid fa-arrow-right ml-3"></i>
+                </button>
+                <a href="#services" class="w-full sm:w-auto bg-brand-surface/80 hover:bg-brand-surface border border-brand-border hover:border-brand-orange text-brand-cream font-bold px-9 py-4 rounded-full text-xs uppercase tracking-wider text-center transition">
+                    Explore Menu
+                </a>
+            </div>
+        </div>
+
+        <!-- Slider Navigation Indicators -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex space-x-3">
+            <button onclick="setSlide(0)" class="slide-dot w-3 h-3 rounded-full bg-brand-orange transition-all duration-300"></button>
+            <button onclick="setSlide(1)" class="slide-dot w-3 h-3 rounded-full bg-white/30 transition-all duration-300"></button>
+            <button onclick="setSlide(2)" class="slide-dot w-3 h-3 rounded-full bg-white/30 transition-all duration-300"></button>
+        </div>
+    </section>
+
+    <div class="relative z-20 max-w-7xl mx-auto px-4 -mt-12 sm:-mt-16">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <div class="bg-brand-card border border-brand-border p-6 rounded-2xl shadow-2xl hover:border-brand-orange transition-all duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-brand-orange/10 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-xl mb-4 group-hover:bg-brand-orange group-hover:text-white transition">
+                    <i class="fa-solid fa-scissors"></i>
+                </div>
+                <h3 class="font-bold font-serif text-xl text-white mb-2">Bespoke Haircuts</h3>
+                <p class="text-xs text-brand-muted leading-relaxed">Precision haircutting tailored specifically to your face structure, hair texture, and style vision.</p>
+            </div>
+
+            <div class="bg-brand-card border border-brand-border p-6 rounded-2xl shadow-2xl hover:border-brand-orange transition-all duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-brand-orange/10 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-xl mb-4 group-hover:bg-brand-orange group-hover:text-white transition">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h3 class="font-bold font-serif text-xl text-white mb-2">Balayage & Color</h3>
+                <p class="text-xs text-brand-muted leading-relaxed">Organic hand-painted highlight melts and gloss treatments crafted by award-winning colorists.</p>
+            </div>
+
+            <div class="bg-brand-card border border-brand-border p-6 rounded-2xl shadow-2xl hover:border-brand-orange transition-all duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-brand-orange/10 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-xl mb-4 group-hover:bg-brand-orange group-hover:text-white transition">
+                    <i class="fa-solid fa-droplet"></i>
+                </div>
+                <h3 class="font-bold font-serif text-xl text-white mb-2">Keratin & Spa</h3>
+                <p class="text-xs text-brand-muted leading-relaxed">Smoothing protein treatments, deep scalp care, and nourishing botanical hydration formulas.</p>
+            </div>
+
+            <div class="bg-brand-card border border-brand-border p-6 rounded-2xl shadow-2xl hover:border-brand-orange transition-all duration-300 group">
+                <div class="w-12 h-12 rounded-xl bg-brand-orange/10 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-xl mb-4 group-hover:bg-brand-orange group-hover:text-white transition">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <h3 class="font-bold font-serif text-xl text-white mb-2">Bridal VIP Glow</h3>
+                <p class="text-xs text-brand-muted leading-relaxed">Exclusive multi-session luxury bridal hair, flawless HD makeup, and full spa pampering package.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <section id="about" class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                
+                <!-- Dual Image Collage -->
+                <div class="relative">
+                    <div class="relative z-10 rounded-3xl overflow-hidden border border-brand-border shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80" alt="Salon Interior" class="w-full h-[480px] object-cover">
+                    </div>
+                    <div class="absolute -bottom-8 -right-8 w-2/3 rounded-2xl overflow-hidden border-4 border-brand-dark shadow-2xl z-20 hidden sm:block">
+                        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=80" alt="Stylist at work" class="w-full h-56 object-cover">
+                    </div>
+                    
+                    <!-- Floating Highlight Badge -->
+                    <div class="absolute top-6 left-6 z-30 bg-brand-surface/90 border border-brand-orange/50 p-5 rounded-2xl shadow-2xl text-center backdrop-blur-md">
+                        <span class="block text-4xl font-bold font-serif orange-gradient-text">15+</span>
+                        <span class="text-[10px] font-bold text-brand-cream uppercase tracking-widest mt-1 block">Years Experience</span>
+                    </div>
+                </div>
+
+                <!-- Section Text Content -->
+                <div class="space-y-6">
+                    <span class="text-brand-orange text-xs font-bold uppercase tracking-[0.2em] flex items-center">
+                        <i class="fa-solid fa-sparkles mr-2"></i> About AURA Salon
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold font-serif leading-tight">
+                        Where Passion Meets <br>
+                        <span class="orange-gradient-text">Pure Sophistication</span>
+                    </h2>
+                    <p class="text-brand-muted leading-relaxed text-sm sm:text-base font-light">
+                        Founded with a mission to elevate standard salon services into an exquisite wellness ritual, AURA Salon combines world-class styling techniques with premium, eco-friendly organic products. We craft personalized aesthetics that celebrate your unique beauty.
+                    </p>
+
+                    <!-- Core Features Checklist -->
+                    <div class="grid grid-cols-2 gap-4 py-2 text-xs font-semibold">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-orange text-base"></i>
+                            <span>100% Organic Products</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-orange text-base"></i>
+                            <span>Certified Master Stylists</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-orange text-base"></i>
+                            <span>Free Style Consultation</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-circle-check text-brand-orange text-base"></i>
+                            <span>Private VIP Lounge Suites</span>
+                        </div>
+                    </div>
+
+                    <!-- Founder Quote / Signature Block -->
+                    <div class="p-4 rounded-xl bg-brand-surface border-l-4 border-brand-orange border-y border-r border-brand-border flex items-center space-x-4">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" alt="Founder" class="w-14 h-14 rounded-full object-cover border border-brand-orange">
+                        <div>
+                            <p class="text-xs italic text-brand-cream">"Hair Care isn't just about appearance; it's an empowering form of personal expression."</p>
+                            <span class="text-xs font-bold font-serif text-brand-orange block mt-1">Elena Rostova — Founder & Creative Director</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button onclick="openBookingModal()" class="orange-btn-gradient text-white font-bold px-8 py-3.5 rounded-full text-xs uppercase tracking-wider">
+                            Book Your Consultation
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-brand-surface/40 border-y border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-orange text-xs font-bold uppercase tracking-[0.2em]">Our Signature Categories</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-serif mt-2 mb-4">Master Salon Services</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-transparent via-brand-orange to-transparent mx-auto"></div>
+            </div>
+
+            <!-- Service Filter Tabs -->
+            <div class="flex justify-center space-x-2 sm:space-x-3 mb-12 overflow-x-auto pb-2 no-scrollbar">
+                <button onclick="filterServices('all', event)" class="service-filter-btn text-xs font-bold uppercase px-6 py-2.5 rounded-full border border-brand-orange bg-brand-orange text-white transition">All Services</button>
+                <button onclick="filterServices('hair', event)" class="service-filter-btn text-xs font-bold uppercase px-6 py-2.5 rounded-full border border-brand-border bg-brand-surface text-brand-cream hover:border-brand-orange transition">Hair Care</button>
+                <button onclick="filterServices('makeup', event)" class="service-filter-btn text-xs font-bold uppercase px-6 py-2.5 rounded-full border border-brand-border bg-brand-surface text-brand-cream hover:border-brand-orange transition">Makeup & Spa</button>
+                <button onclick="filterServices('bridal', event)" class="service-filter-btn text-xs font-bold uppercase px-6 py-2.5 rounded-full border border-brand-border bg-brand-surface text-brand-cream hover:border-brand-orange transition">Bridal Care</button>
+            </div>
+
+            <!-- Service Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service Item 1 -->
+                <div class="service-card hair bg-brand-card p-8 rounded-2xl border border-brand-border hover:border-brand-orange transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-orange/10 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-2xl mb-6 group-hover:bg-brand-orange group-hover:text-white transition-all shadow-lg">
+                        <i class="fa-solid fa-scissors"></i>
+                    </div>
+                    <span class="text-[10px] text-brand-orange font-bold uppercase tracking-widest">Hair Design</span>
+                    <h3 class="text-xl font-bold font-serif my-2 text-white group-hover:text-brand-orange transition">Couture Haircut & Blowdry</h3>
+                    <p class="text-brand-muted text-xs leading-relaxed mb-6 font-light">Custom diagnostic cut tailored to your hair shape, followed by scalp exfoliation and volumizing blowdry.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-brand-border">
+                        <div>
+                            <span class="text-brand-orange font-extrabold text-xl">$75.00</span>
+                            <span class="text-[10px] text-brand-muted block">60 Mins</span>
+                        </div>
+                        <button onclick="openBookingModal('Couture Haircut')" class="orange-btn-gradient text-white text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wider shadow">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Service Item 2 -->
+                <div class="service-card hair bg-brand-card p-8 rounded-2xl border border-brand-border hover:border-brand-orange transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-orange/10 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-2xl mb-6 group-hover:bg-brand-orange group-hover:text-white transition-all shadow-lg">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <span class="text-[10px] text-brand-orange font-bold uppercase tracking-widest">Color Art</span>
+                    <h3 class="text-xl font-bold font-serif my-2 text-white group-hover:text-brand-orange transition">Organic Balayage Highlights</h3>
+                    <p class="text-brand-muted text-xs leading-relaxed mb-6 font-light">Hand-painted multidimensional highlight melts with ammonia-free gloss toner for brilliant shine.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-brand-border">
+                        <div>
+                            <span class="text-brand-orange font-extrabold text-xl">$195.00</span>
+                            <span class="text-[10px] text-brand-muted block">120 Mins</span>
+                        </div>
+                        <button onclick="openBookingModal('Balayage Highlights')" class="orange-btn-gradient text-white text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wider shadow">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Service Item 3 -->
+                <div class="service-card hair bg-brand-card p-8 rounded-2xl border border-brand-border hover:border-brand-orange transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-orange/10 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-2xl mb-6 group-hover:bg-brand-orange group-hover:text-white transition-all shadow-lg">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <span class="text-[10px] text-brand-orange font-bold uppercase tracking-widest">Hair Treatment</span>
+                    <h3 class="text-xl font-bold font-serif my-2 text-white group-hover:text-brand-orange transition">Keratin Smooth Therapy</h3>
+                    <p class="text-brand-muted text-xs leading-relaxed mb-6 font-light">Organic botanical smoothing treatment that seals the hair cuticle, eliminating frizz up to 4 months.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-brand-border">
+                        <div>
+                            <span class="text-brand-orange font-extrabold text-xl">$240.00</span>
+                            <span class="text-[10px] text-brand-muted block">90 Mins</span>
+                        </div>
+                        <button onclick="openBookingModal('Keratin Smooth')" class="orange-btn-gradient text-white text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wider shadow">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Service Item 4 -->
+                <div class="service-card makeup bg-brand-card p-8 rounded-2xl border border-brand-border hover:border-brand-orange transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-orange/10 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-2xl mb-6 group-hover:bg-brand-orange group-hover:text-white transition-all shadow-lg">
+                        <i class="fa-solid fa-sparkles"></i>
+                    </div>
+                    <span class="text-[10px] text-brand-orange font-bold uppercase tracking-widest">Makeup</span>
+                    <h3 class="text-xl font-bold font-serif my-2 text-white group-hover:text-brand-orange transition">HD VIP Glamour Makeup</h3>
+                    <p class="text-brand-muted text-xs leading-relaxed mb-6 font-light">Photogenic long-wearing makeup application including mink individual lash accent styling.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-brand-border">
+                        <div>
+                            <span class="text-brand-orange font-extrabold text-xl">$130.00</span>
+                            <span class="text-[10px] text-brand-muted block">60 Mins</span>
+                        </div>
+                        <button onclick="openBookingModal('HD Glamour Makeup')" class="orange-btn-gradient text-white text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wider shadow">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Service Item 5 -->
+                <div class="service-card makeup bg-brand-card p-8 rounded-2xl border border-brand-border hover:border-brand-orange transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-orange/10 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-2xl mb-6 group-hover:bg-brand-orange group-hover:text-white transition-all shadow-lg">
+                        <i class="fa-solid fa-spa"></i>
+                    </div>
+                    <span class="text-[10px] text-brand-orange font-bold uppercase tracking-widest">Skin Spa</span>
+                    <h3 class="text-xl font-bold font-serif my-2 text-white group-hover:text-brand-orange transition">Radiance Hydro-Glow Facial</h3>
+                    <p class="text-brand-muted text-xs leading-relaxed mb-6 font-light">Deep micro-exfoliation and collagen hydration infusion for instant red-carpet skin radiance.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-brand-border">
+                        <div>
+                            <span class="text-brand-orange font-extrabold text-xl">$150.00</span>
+                            <span class="text-[10px] text-brand-muted block">75 Mins</span>
+                        </div>
+                        <button onclick="openBookingModal('Hydro-Glow Facial')" class="orange-btn-gradient text-white text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wider shadow">Book Now</button>
+                    </div>
+                </div>
+
+                <!-- Service Item 6 -->
+                <div class="service-card bridal bg-brand-card p-8 rounded-2xl border border-brand-border hover:border-brand-orange transition-all duration-300 group hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-orange/10 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-2xl mb-6 group-hover:bg-brand-orange group-hover:text-white transition-all shadow-lg">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <span class="text-[10px] text-brand-orange font-bold uppercase tracking-widest">Bridal VIP</span>
+                    <h3 class="text-xl font-bold font-serif my-2 text-white group-hover:text-brand-orange transition">Complete Bridal Suite Package</h3>
+                    <p class="text-brand-muted text-xs leading-relaxed mb-6 font-light">Includes pre-wedding hair/makeup trials, luxury wedding day styling, champagne & spa session.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-brand-border">
+                        <div>
+                            <span class="text-brand-orange font-extrabold text-xl">$450.00</span>
+                            <span class="text-[10px] text-brand-muted block">Full Service</span>
+                        </div>
+                        <button onclick="openBookingModal('Bridal Package')" class="orange-btn-gradient text-white text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wider shadow">Book Now</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="py-24 bg-brand-dark">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-orange text-xs font-bold uppercase tracking-[0.2em]">Transparent Pricing</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-serif mt-2 mb-4">Pricing Menu</h2>
+                <p class="text-brand-muted text-xs sm:text-sm">Explore our structured treatment pricing options with detailed service specs.</p>
+            </div>
+
+            <!-- Pricing Category Selector -->
+            <div class="flex justify-center space-x-2 mb-12 border-b border-brand-border pb-4 overflow-x-auto no-scrollbar">
+                <button onclick="switchPricingTab('hair')" id="ptab-hair" class="pricing-tab text-xs font-bold uppercase px-6 py-3 rounded-full bg-brand-orange text-white transition">Hair & Color</button>
+                <button onclick="switchPricingTab('beauty')" id="ptab-beauty" class="pricing-tab text-xs font-bold uppercase px-6 py-3 rounded-full bg-brand-surface text-brand-cream border border-brand-border hover:border-brand-orange transition">Beauty & Spa</button>
+                <button onclick="switchPricingTab('bridal')" id="ptab-bridal" class="pricing-tab text-xs font-bold uppercase px-6 py-3 rounded-full bg-brand-surface text-brand-cream border border-brand-border hover:border-brand-orange transition">Bridal Packages</button>
+            </div>
+
+            <!-- Pricing Tab 1: Hair -->
+            <div id="pcontent-hair" class="pricing-content grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+                
+                <div class="flex justify-between items-baseline border-b border-brand-border/60 pb-3">
+                    <div>
+                        <h4 class="font-serif font-bold text-lg text-white">Women's Haircut & Style</h4>
+                        <p class="text-xs text-brand-muted">Wash, blowdry & custom styling</p>
+                    </div>
+                    <span class="text-brand-orange font-bold text-lg">$75.00</span>
+                </div>
+
+                <div class="flex justify-between items-baseline border-b border-brand-border/60 pb-3">
+                    <div>
+                        <h4 class="font-serif font-bold text-lg text-white">Full Balayage & Gloss</h4>
+                        <p class="text-xs text-brand-muted">Hand-painted color & shine lock</p>
+                    </div>
+                    <span class="text-brand-orange font-bold text-lg">$210.00</span>
+                </div>
+
+                <div class="flex justify-between items-baseline border-b border-brand-border/60 pb-3">
+                    <div>
+                        <h4 class="font-serif font-bold text-lg text-white">Single Process Hair Color</h4>
+                        <p class="text-xs text-brand-muted">Root touch-up or full color tint</p>
+                    </div>
+                    <span class="text-brand-orange font-bold text-lg">$110.00</span>
+                </div>
+
+                <div class="flex justify-between items-baseline border-b border-brand-border/60 pb-3">
+                    <div>
+                        <h4 class="font-serif font-bold text-lg text-white">Brazilian Keratin Treatment</h4>
+                        <p class="text-xs text-brand-muted">Smoothing protein therapy</p>
+                    </div>
+                    <span class="text-brand-orange font-bold text-lg">$240.00</span>
+                </div>
+
+                <div class="flex justify-between items-baseline border-b border-brand-border/60 pb-3">
+                    <div>
+                        <h4 class="font-serif font-bold text-lg text-white">Scalp Detox & Hydration Spa</h4>
+                        <p class="text-xs text-brand-muted">Deep exfoliation & steam treatment</p>
+                    </div>
+                    <span class="text-brand-orange font-bold text-lg">$90.00</span>
+                </div>
+
+                <div class="flex justify-between items-baseline border-b border-brand-border/60 pb-3">
+                    <div>
+                        <h4 class="font-serif font-bold text-lg text-white">Tape-In Hair Extensions</h4>
+                        <p class="text-xs text-brand-muted">Installation & blending consultation</p>
+                    </div>
+                    <span class="text-brand-orange font-bold text-lg">$350.00+</span>
+                </div>
+
+            </div>
+
+            <!-- Pricing Tab 2: Beauty -->
+            <div id="pcontent-beauty" class="pricing-content hidden grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+                
+                <div class="flex justify-between items-baseline border-b border-brand-border/60 pb-3">
+                    <div>
+                        <h4 class="font-serif font-bold text-lg text-white">Glamour Evening Makeup</h4>
+                        <p class="text-xs text-brand-muted">Full HD makeup with lash accent</p>
+                    </div>
+                    <span class="text-brand-orange font-bold text-lg">$130.00</span>
+                </div>
+
+                <div class="flex justify-between items-baseline border-b border-brand-border/60 pb-3">
+                    <div>
+                        <h4 class="font-serif font-bold text-lg text-white">Collagen Hydro-Glow Facial</h4>
+                        <p class="text-xs text-brand-muted">Hydra cleansing & mask infusion</p>
+                    </div>
+                    <span class="text-brand-orange font-bold text-lg">$150.00</span>
+                </div>
+
+                <div class="flex justify-between items-baseline border-b border-brand-border/60 pb-3">
+                    <div>
+                        <h4 class="font-serif font-bold text-lg text-white">Luxury Gel Manicure</h4>
+                        <p class="text-xs text-brand-muted">Nail care & long-lasting gel polish</p>
+                    </div>
+                    <span class="text-brand-orange font-bold text-lg">$60.00</span>
+                </div>
+
+                <div class="flex justify-between items-baseline border-b border-brand-border/60 pb-3">
+                    <div>
+                        <h4 class="font-serif font-bold text-lg text-white">Eyebrow Lamination & Tint</h4>
+                        <p class="text-xs text-brand-muted">Sculpting & color enhancement</p>
+                    </div>
+                    <span class="text-brand-orange font-bold text-lg">$85.00</span>
+                </div>
+
+            </div>
+
+            <!-- Pricing Tab 3: Bridal -->
+            <div id="pcontent-bridal" class="pricing-content hidden grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+                
+                <div class="flex justify-between items-baseline border-b border-brand-border/60 pb-3">
+                    <div>
+                        <h4 class="font-serif font-bold text-lg text-white">Bride Hair & Makeup Trial</h4>
+                        <p class="text-xs text-brand-muted">In-salon look preview & planning</p>
+                    </div>
+                    <span class="text-brand-orange font-bold text-lg">$180.00</span>
+                </div>
+
+                <div class="flex justify-between items-baseline border-b border-brand-border/60 pb-3">
+                    <div>
+                        <h4 class="font-serif font-bold text-lg text-white">Wedding Day Bride Styling</h4>
+                        <p class="text-xs text-brand-muted">VIP hair updo & longwear makeup</p>
+                    </div>
+                    <span class="text-brand-orange font-bold text-lg">$320.00</span>
+                </div>
+
+                <div class="flex justify-between items-baseline border-b border-brand-border/60 pb-3">
+                    <div>
+                        <h4 class="font-serif font-bold text-lg text-white">Bridesmaid Hair & Glam</h4>
+                        <p class="text-xs text-brand-muted">Custom party hairstyle & makeup</p>
+                    </div>
+                    <span class="text-brand-orange font-bold text-lg">$160.00</span>
+                </div>
+
+                <div class="flex justify-between items-baseline border-b border-brand-border/60 pb-3">
+                    <div>
+                        <h4 class="font-serif font-bold text-lg text-white">Full Bridal Party Suite VIP</h4>
+                        <p class="text-xs text-brand-muted">Up to 5 guests with refreshments</p>
+                    </div>
+                    <span class="text-brand-orange font-bold text-lg">$950.00</span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="gallery" class="py-24 bg-brand-surface/60 border-y border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-serif mt-2 mb-4">Our Gallery</h2>
+                <p class="text-brand-muted text-xs sm:text-sm">A collection of beautiful looks and inspiring moments.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div class="group relative overflow-hidden rounded-2xl border border-brand-border bg-brand-card shadow-lg cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=90', 'Portrait of a woman with long dark hair')">
+                    <div class="h-72 sm:h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" alt="Portrait of a woman with long dark hair" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl border border-brand-border bg-brand-card shadow-lg cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=90', 'Portrait of a woman in natural light')">
+                    <div class="h-72 sm:h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85" alt="Portrait of a woman in natural light" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl border border-brand-border bg-brand-card shadow-lg cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1600&q=90', 'Fashion portrait of a woman')">
+                    <div class="h-72 sm:h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85" alt="Fashion portrait of a woman" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl border border-brand-border bg-brand-card shadow-lg cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1600&q=90', 'Portrait of a woman with curly hair')">
+                    <div class="h-72 sm:h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=85" alt="Portrait of a woman with curly hair" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl border border-brand-border bg-brand-card shadow-lg cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1600&q=90', 'Portrait of a smiling woman')">
+                    <div class="h-72 sm:h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85" alt="Portrait of a smiling woman" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl border border-brand-border bg-brand-card shadow-lg cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1600&q=90', 'Portrait of a woman outdoors')">
+                    <div class="h-72 sm:h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=900&q=85" alt="Portrait of a woman outdoors" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl border border-brand-border bg-brand-card shadow-lg cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=1600&q=90', 'Beauty portrait of a woman')">
+                    <div class="h-72 sm:h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=900&q=85" alt="Beauty portrait of a woman" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl border border-brand-border bg-brand-card shadow-lg cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1600&q=90', 'Portrait of a woman with long hair')">
+                    <div class="h-72 sm:h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=900&q=85" alt="Portrait of a woman with long hair" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stylists" class="py-24 bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-orange text-xs font-bold uppercase tracking-[0.2em]">Our Artists</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold font-serif mt-2 mb-4">Senior Hair Stylists</h2>
+                <p class="text-brand-muted text-xs sm:text-sm">Meet our internationally certified beauty artists and master colorists.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Stylist 1 -->
+                <div class="bg-brand-card border border-brand-border rounded-2xl overflow-hidden group hover:border-brand-orange transition duration-300 shadow-xl">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=600&q=80" alt="Stylist Sophia" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end justify-center p-4">
+                            <div class="flex space-x-3 text-white text-base">
+                                <a href="#" class="hover:text-brand-orange"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#" class="hover:text-brand-orange"><i class="fa-brands fa-pinterest"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold font-serif text-white">Sophia Martinez</h3>
+                        <span class="text-xs text-brand-orange font-semibold block my-1">Master Balayage Specialist</span>
+                        <p class="text-xs text-brand-muted mt-2">12 years of experience creating seamless hand-painted blonde transformations.</p>
+                    </div>
+                </div>
+
+                <!-- Stylist 2 -->
+                <div class="bg-brand-card border border-brand-border rounded-2xl overflow-hidden group hover:border-brand-orange transition duration-300 shadow-xl">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Stylist Chloe" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end justify-center p-4">
+                            <div class="flex space-x-3 text-white text-base">
+                                <a href="#" class="hover:text-brand-orange"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#" class="hover:text-brand-orange"><i class="fa-brands fa-tiktok"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold font-serif text-white">Chloe Vivienne</h3>
+                        <span class="text-xs text-brand-orange font-semibold block my-1">Creative Director & Stylist</span>
+                        <p class="text-xs text-brand-muted mt-2">Expert in precision hair architecture, bobs, and red-carpet bridal styling.</p>
+                    </div>
+                </div>
+
+                <!-- Stylist 3 -->
+                <div class="bg-brand-card border border-brand-border rounded-2xl overflow-hidden group hover:border-brand-orange transition duration-300 shadow-xl">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Stylist Marcus" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end justify-center p-4">
+                            <div class="flex space-x-3 text-white text-base">
+                                <a href="#" class="hover:text-brand-orange"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#" class="hover:text-brand-orange"><i class="fa-brands fa-facebook-f"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold font-serif text-white">Isabella Vance</h3>
+                        <span class="text-xs text-brand-orange font-semibold block my-1">Keratin & Scalp Therapist</span>
+                        <p class="text-xs text-brand-muted mt-2">Specializing in botanical scalp detoxing and long-term hair glossing treatments.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-brand-surface/40 border-t border-brand-border relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Working Hours Information Card -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-brand-orange text-xs font-bold uppercase tracking-[0.2em]">Visit Our Salon</span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold font-serif leading-tight">
+                        Working Hours & <br>
+                        <span class="orange-gradient-text">Salon Reservations</span>
+                    </h2>
+                    <p class="text-brand-muted text-xs sm:text-sm font-light leading-relaxed">
+                        We welcome you to experience tailored luxury. Walk-ins are accepted based on stylist availability, but advance reservation is recommended.
+                    </p>
+
+                    <div class="bg-brand-card p-6 rounded-2xl border border-brand-border space-y-4 shadow-xl">
+                        <h3 class="text-lg font-bold font-serif text-white border-b border-brand-border pb-3 flex items-center">
+                            <i class="fa-solid fa-clock text-brand-orange mr-3"></i> Weekly Hours
+                        </h3>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-brand-muted">Monday - Friday</span>
+                                <span class="font-bold text-white">9:00 AM - 8:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-brand-muted">Saturday</span>
+                                <span class="font-bold text-white">9:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-brand-muted">Sunday</span>
+                                <span class="font-bold text-brand-orange">Closed (VIP By Request)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4 p-4 rounded-xl bg-brand-orange/10 border border-brand-orange/30">
+                        <div class="w-10 h-10 rounded-full bg-brand-orange flex items-center justify-center text-white text-lg">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-brand-orange block">Direct Hotline</span>
+                            <span class="text-sm font-bold text-white">+1 (800) 555-0199</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Inline Booking Form -->
+                <div class="lg:col-span-7 bg-brand-card p-8 sm:p-10 rounded-3xl border border-brand-border shadow-2xl relative">
+                    <h3 class="text-2xl font-bold font-serif text-white mb-2">Book Your Appointment</h3>
+                    <p class="text-xs text-brand-muted mb-8">Fill out your details to request your preferred salon service slot.</p>
+
+                    <form id="inlineBookingForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-brand-muted mb-1.5">Full Name</label>
+                                <input type="text" required placeholder="e.g. Jane Doe" class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-orange transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-brand-muted mb-1.5">Phone Number</label>
+                                <input type="tel" required placeholder="+1 (555) 000-0000" class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-orange transition">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-brand-muted mb-1.5">Select Service</label>
+                                <select required class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-orange transition">
+                                    <option value="">Choose salon treatment...</option>
+                                    <option value="haircut">Couture Haircut & Blowdry ($75)</option>
+                                    <option value="balayage">Balayage Highlights ($195)</option>
+                                    <option value="keratin">Keratin Smooth Therapy ($240)</option>
+                                    <option value="makeup">HD Glamour Makeup ($130)</option>
+                                    <option value="facial">Hydro-Glow Facial ($150)</option>
+                                    <option value="bridal">Bridal VIP Suite ($450)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-brand-muted mb-1.5">Preferred Stylist</label>
+                                <select class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-orange transition">
+                                    <option value="any">Any Available Master Stylist</option>
+                                    <option value="sophia">Sophia Martinez (Balayage)</option>
+                                    <option value="chloe">Chloe Vivienne (Bridal)</option>
+                                    <option value="isabella">Isabella Vance (Spa)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-brand-muted mb-1.5">Preferred Date</label>
+                                <input type="date" required class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-orange transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-brand-muted mb-1.5">Preferred Time Slot</label>
+                                <select required class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-orange transition">
+                                    <option value="morning">Morning (10:00 AM - 12:00 PM)</option>
+                                    <option value="afternoon">Afternoon (1:00 PM - 4:00 PM)</option>
+                                    <option value="evening">Evening (5:00 PM - 7:30 PM)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-brand-muted mb-1.5">Special Requests / Notes</label>
+                            <textarea rows="3" placeholder="Tell us about your hair type or special requests..." class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-orange transition"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full orange-btn-gradient text-white font-extrabold py-4 rounded-xl text-xs uppercase tracking-wider shadow-lg">
+                            Confirm Reservation Request
+                        </button>
+                    </form>
+
+                    <!-- Success Message Box -->
+                    <div id="inlineSuccessMsg" class="hidden text-center py-12 space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-brand-orange/20 border border-brand-orange text-brand-orange flex items-center justify-center text-3xl mx-auto">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h4 class="text-2xl font-serif font-bold text-white">Booking Requested!</h4>
+                        <p class="text-xs text-brand-muted max-w-sm mx-auto">Thank you for choosing AURA. Our salon concierge will call you within 2 hours to confirm your time slot.</p>
+                        <button onclick="resetInlineForm()" class="text-xs text-brand-orange font-bold uppercase underline tracking-wider pt-2">Book Another Visit</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black border-t border-brand-border text-xs text-brand-muted py-8 sm:py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Row 1: Legal links and social media -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 pb-7 border-b border-brand-border">
+                <nav aria-label="Legal links" class="flex flex-wrap items-center justify-center sm:justify-start gap-x-6 gap-y-3">
+                    <a href="#privacy-policy" class="hover:text-brand-orange transition-colors">Privacy Policy</a>
+                    <a href="#terms-of-service" class="hover:text-brand-orange transition-colors">Terms of Service</a>
+                    <a href="#salon-guidelines" class="hover:text-brand-orange transition-colors">Salon Guidelines</a>
+                </nav>
+
+                <div class="flex items-center justify-center sm:justify-end gap-3" aria-label="Social media links">
+                    <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center text-brand-muted hover:text-brand-orange hover:border-brand-orange transition-colors"><i class="fa-brands fa-instagram text-sm"></i></a>
+                    <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center text-brand-muted hover:text-brand-orange hover:border-brand-orange transition-colors"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                    <a href="#" aria-label="Pinterest" class="w-9 h-9 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center text-brand-muted hover:text-brand-orange hover:border-brand-orange transition-colors"><i class="fa-brands fa-pinterest-p text-sm"></i></a>
+                    <a href="#" aria-label="TikTok" class="w-9 h-9 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center text-brand-muted hover:text-brand-orange hover:border-brand-orange transition-colors"><i class="fa-brands fa-tiktok text-sm"></i></a>
+                </div>
+            </div>
+
+            <!-- Final row: AURA copyright, design credit, and developer brands -->
+            <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-6 pt-7 text-center md:text-left">
+                <div class="flex flex-col items-center md:items-start gap-1 min-w-0">
+                    <a href="#home" class="text-2xl font-bold font-serif orange-gradient-text tracking-widest">AURA</a>
+                    <span class="text-[10px] sm:text-[11px] leading-relaxed">© 2026 AURA Luxury Hair &amp; Beauty Salon. All rights reserved.</span>
+                </div>
+
+                <div class="flex flex-col items-center gap-1 min-w-0 text-[9px] sm:text-[10px] tracking-[0.16em]">
+                    <span class="text-brand-muted">DESIGNED &amp; DEVELOPED BY</span>
+                    <span class="text-brand-cream font-semibold tracking-[0.2em]">SINA REZAEI</span>
+                </div>
+
+                <div class="flex items-center justify-center md:justify-end gap-2 min-w-0 text-[10px] sm:text-[11px] font-bold tracking-[0.12em]">
+                    <a class="text-brand-orange hover:text-brand-cream transition-colors" href="https://starvixdev.github.io/" target="_blank" rel="noopener noreferrer">STARVIXDEV</a>
+                    <span class="text-brand-muted" aria-hidden="true">✦</span>
+                    <a class="text-brand-orange hover:text-brand-cream transition-colors" href="https://starvixhub.github.io/" target="_blank" rel="noopener noreferrer">STARVIXHUB</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Gallery Lightbox Modal -->
+    <div id="lightboxModal" class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 hidden backdrop-blur-md">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white hover:text-brand-orange text-3xl focus:outline-none">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-4xl w-full text-center">
+            <img id="lightboxImg" src="" alt="Portfolio Image" class="max-h-[80vh] mx-auto rounded-2xl border border-brand-orange/40 shadow-2xl">
+            <h3 id="lightboxCaption" class="text-xl font-serif text-white font-bold mt-4"></h3>
+        </div>
+    </div>
+
+    <!-- Booking Modal Dialog -->
+    <div id="bookingModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
+        <div class="bg-brand-card max-w-lg w-full rounded-3xl border border-brand-orange/30 p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 text-brand-muted hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <h3 class="text-2xl font-bold font-serif text-white mb-1">Quick Booking</h3>
+            <p class="text-xs text-brand-muted mb-6">Select your service slot below.</p>
+
+            <form id="modalBookingForm" onsubmit="handleModalSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-brand-muted mb-1">Name</label>
+                    <input type="text" required placeholder="Full Name" class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-orange">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-brand-muted mb-1">Phone Number</label>
+                    <input type="tel" required placeholder="Phone Number" class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-orange">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-brand-muted mb-1">Service</label>
+                    <select id="modalServiceSelect" class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-orange">
+                        <option value="cut">Couture Haircut & Blowdry ($75)</option>
+                        <option value="color">Balayage Highlights ($195)</option>
+                        <option value="keratin">Keratin Smooth Therapy ($240)</option>
+                        <option value="makeup">HD Glamour Makeup ($130)</option>
+                        <option value="facial">Hydro-Glow Facial ($150)</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full orange-btn-gradient text-white font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider">Confirm Booking</button>
+            </form>
+
+            <div id="modalSuccess" class="hidden text-center py-8 space-y-3">
+                <i class="fa-solid fa-circle-check text-brand-orange text-4xl"></i>
+                <h4 class="text-xl font-bold font-serif text-white">Booking Confirmed!</h4>
+                <p class="text-xs text-brand-muted">Our salon coordinator will call you to finalize your slot.</p>
+                <button onclick="closeBookingModal()" class="orange-btn-gradient text-white font-bold px-6 py-2 rounded-full text-xs">Close Window</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
