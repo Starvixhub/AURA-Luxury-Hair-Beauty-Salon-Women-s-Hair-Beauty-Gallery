@@ -2,10 +2,6 @@
   <img src="AURA%20Luxury%20Hair.jpg" alt="AURA Luxury Hair & Beauty Salon" width="100%">
 </p>
 
- <p align="center">
-  <img src="AURA-Cover.png" alt="AURA | Luxury Hair & Beauty Salon" width="100%">
-</p>
-
 # AURA | Luxury Hair & Beauty Salon
 
 **A luxury hair and beauty salon website concept featuring premium salon services, elegant visual presentation, and an interactive appointment booking experience.**
@@ -16,8 +12,9 @@ The website brings together curated service collections, detailed pricing menus,
 
 With a sophisticated dark environment, warm orange accents, elegant typography, and premium visual elements, AURA creates a distinctive salon identity while keeping its services and visual portfolio at the center of the experience.
 
+
 <p align="center">
-  <img src="AURA-Screen.png" alt="AURA | Luxury Hair & Beauty Salon Screenshot" width="100%">
+  <img src="AURA-Luxury-Hair-Beauty-Salon-Women-s-Hair-Beauty-Gallery.png" alt="AURA Luxury Hair & Beauty Salon" width="100%">
 </p>
 
 ## ✨ Experience
@@ -154,15 +151,3 @@ Designed & Developed by **Sina Rezaei**.
 Part of the StarvixHub creative development collection.
 
 © 2026 Sina Rezaei. All rights reserved.
-
-# AURA-Luxury-Hair-Beauty-Salon-Women-s-Hair-Beauty-Gallery
-A responsive luxury hair and beauty salon website featuring an elegant gallery of hairstyles, beauty services, modern UI design, and a refined user experience. Built with HTML, CSS, and JavaScript. Designed and developed by Sina Rezaei.
-
-
-<p align="center">
-  <img src="AURA-Luxury-Hair-Beauty-Salon-Women-s-Hair-Beauty-Gallery.png" alt="AURA Luxury Hair & Beauty Salon" width="100%">
-</p>
-
-
-[LICENSE.MD
-](https://github.com/Starvixhub/AURA-Luxury-Hair-Beauty-Salon-Women-s-Hair-Beauty-Gallery/blob/main/LICENSE.MD)
